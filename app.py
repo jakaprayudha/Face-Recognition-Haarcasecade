@@ -30,8 +30,7 @@ mean_face = np.mean(dataset, axis=0)
 print("Template wajah (mean bbox):", mean_face)
 
 # Load Haarcascade
-face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades +
-                                     'haarcascade_frontalface_default.xml')
+face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 
 # ======== Variabel global status ========
 last_status = {"recognized": False, "distance": None}
@@ -95,8 +94,7 @@ def generate_frames():
         ret, buffer = cv2.imencode('.jpg', frame)
         frame = buffer.tobytes()
 
-        yield (b'--frame\r\n'
-               b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
+        yield (b'--frame\r\n'b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
 
 # ======== Routes Flask ==========
 @app.route('/')
